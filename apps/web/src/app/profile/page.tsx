@@ -51,6 +51,7 @@ export default function ProfilePage() {
   const [loggingOut, setLoggingOut] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [sortOrder, setSortOrder] = useState<'ASC' | 'DESC'>('ASC');
 
   useEffect(() => {
     const userId = getSavedUserId();
@@ -63,7 +64,7 @@ export default function ProfilePage() {
 
     async function loadProfile(id: string) {
       try {
-        const data = await getUserProfile(id);
+        const data = await getUserProfile(id, 20, sortOrder);
         if (cancelled) return;
         setUser(data.user);
         setLogs(data.logs || []);
@@ -156,6 +157,26 @@ export default function ProfilePage() {
 
   if (!user) {
     return null;
+  }
+
+  async function jair() {
+    if (sortOrder === 'ASC') {
+      setSortOrder('DESC');
+    } else {
+      setSortOrder('ASC');
+    }
+
+    const userId = getSavedUserId();
+    if (userId) {
+      try {
+        const data = await getUserProfile(userId, 20, sortOrder);
+        setLogs(data.logs || []);
+      } catch {
+        clearUserId();
+        router.replace('/');
+      }
+    }
+
   }
 
   return (
@@ -324,6 +345,9 @@ export default function ProfilePage() {
       <section className="flex flex-col gap-4 rounded-[14px] border border-border-card bg-card p-5">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-base font-bold text-stone-900">Recent Logs</h2>
+          <button className="text-sm font-semibold text-accent border-b border-2px hover:border-accent transition" onClick={() => jair()}>
+            Sort: {sortOrder === 'ASC' ? 'Oldest first' : 'Newest first'}
+          </button>
         </div>
 
         {logs.length === 0 ? (

@@ -58,12 +58,12 @@ export const userRepository = {
     return rows[0];
   },
 
-  async findLogsByUserId(userId, limit = 20) {
+  async findLogsByUserId(userId, limit = 20, sortOrder = 'ASC') {
     const sql = `
       SELECT id, user_id, action, created_dt
       FROM logs
       WHERE user_id = $1
-      ORDER BY created_dt DESC, id DESC
+      ORDER BY created_dt ${sortOrder === 'ASC' ? 'ASC' : 'DESC'}, id DESC
       LIMIT $2
     `;
     const { rows } = await query(sql, [userId, limit]);
