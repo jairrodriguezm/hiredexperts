@@ -46,7 +46,7 @@ export const userController = {
 
   async getUser(req, res, next) {
     try {
-      const profile = await userService.getProfile(req.params.id);
+      const profile = await userService.getProfile(req.params.id, req.query.limit, req.query.sortOrder);
       res.status(200).json(profile);
     } catch (err) {
       next(err);

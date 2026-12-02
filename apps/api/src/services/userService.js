@@ -126,14 +126,14 @@ export function createUserService(repo = defaultUserRepository) {
       return { message: 'Logged out successfully.' };
     },
 
-    async getProfile(rawUserId) {
+    async getProfile(rawUserId, limit = 20, sortOrder = 'ASC') {
       const userId = parseUserId(rawUserId);
       const user = await repo.findUserById(userId);
       if (!user) {
         throw new AppError('User not found.', 404);
       }
 
-      const logs = await repo.findLogsByUserId(userId);
+      const logs = await repo.findLogsByUserId(userId, limit, sortOrder);
 
       return {
         user: sanitizeUser(user),
@@ -157,7 +157,7 @@ export function createUserService(repo = defaultUserRepository) {
 
       const updatedUser = await repo.updateUser(userId, profile);
       await repo.insertLog(updatedUser.id, 'update');
-      const logs = await repo.findLogsByUserId(userId);
+      const logs = await repo.findLogsByUserId(userId, 20, 'ASC');
 
       return {
         user: sanitizeUser(updatedUser),

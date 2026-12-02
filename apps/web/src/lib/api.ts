@@ -88,8 +88,16 @@ export function logoutUser(userId: string): Promise<{ message: string }> {
   });
 }
 
-export function getUserProfile(userId: string): Promise<ProfileResponse> {
-  return request<ProfileResponse>(`/users/${userId}`, {
+export function getUserProfile(userId: string, limit?: number, sortOrder?: 'ASC' | 'DESC'): Promise<ProfileResponse> {
+  const url = new URL(`/users/${userId}`, API_BASE_URL);
+  if (limit !== undefined) {
+    url.searchParams.append('limit', String(limit));
+  }
+  if (sortOrder !== undefined) {
+    url.searchParams.append('sortOrder', sortOrder);
+  }
+
+  return request<ProfileResponse>(url.pathname + url.search, {
     method: 'GET',
     cache: 'no-store',
   });
