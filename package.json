@@ -1,0 +1,17 @@
+{
+  "name": "user-challenge-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,green \"npm run dev --workspace=apps/api\" \"npm run dev --workspace=apps/web\"",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "test": "npm test --workspace=apps/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

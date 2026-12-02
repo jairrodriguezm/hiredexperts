@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #f2efe9;
+  --color-surface: #faf8f5;
+  --color-card: #ffffff;
+  --color-border-card: #e2ddd4;
+  --color-primary: #134e4a;
+  --color-primary-hover: #0f3d3a;
+  --color-accent: #b45309;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: #f2efe9;
+  color: #1c1917;
+  -webkit-font-smoothing: antialiased;
+}
