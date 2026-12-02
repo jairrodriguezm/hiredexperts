@@ -81,7 +81,7 @@ export default function RegisterPage() {
               type="text"
               name="name"
               autoComplete="name"
-              placeholder="Ada Lovelace"
+              placeholder="Juan Perez"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -121,7 +121,7 @@ export default function RegisterPage() {
               type="email"
               name="email"
               autoComplete="email"
-              placeholder="ada@example.com"
+              placeholder="juan@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
